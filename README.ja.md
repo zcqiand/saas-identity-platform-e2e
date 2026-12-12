@@ -1,6 +1,6 @@
 # SaaS マルチテナント・マルチアプリケーション ID プラットフォーム フロントエンド E2E 整合性
 
-[简体中文](README.md) | [繁體中文](README.zh-TW.md) | [English](README.en.md) | 日本語
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | 日本語
 
 同一の Playwright ケースを 3 つのフロントエンド URL（react/vue/nextjs）へパラメータ化し、インタラクション・状態・異常系パスが 3 実装間でユーザーから見て区別できないことを検証します（ADR-0030）。
 
