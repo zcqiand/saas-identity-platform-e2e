@@ -23,10 +23,10 @@
       "flows": [],
       "designs": [],
       "tests": [
-        "output\\saas-identity-platform-contract-test\\tests\\me.test.ts:612 (path)",
-        "output\\saas-identity-platform-contract-test\\tests\\me.test.ts:755 (path)",
-        "output\\saas-identity-platform-contract-test\\tests\\path.test.ts:1066 (path)",
-        "output\\saas-identity-platform-contract-test\\tests\\path.test.ts:1111 (path)"
+        "output\\saas-identity-platform-contract-test\\tests\\me.test.ts:670 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\me.test.ts:850 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\path.test.ts:1072 (path)",
+        "output\\saas-identity-platform-contract-test\\tests\\path.test.ts:1117 (path)"
       ],
       "entry": []
     },
@@ -59,7 +59,7 @@
         "docs\\design\\design-function-map.md"
       ],
       "tests": [
-        "tests/infra-contract.spec.ts::CI 编排：tag/nightly 触发 + 4 sibling checkout + healthcheck + 产物上传 M95.F01.I02"
+        "tests/infra-contract.spec.ts::CI 编排：tag/nightly 触发 + sibling checkout + healthcheck + 产物上传 M95.F01.I02"
       ],
       "entry": []
     },
@@ -238,7 +238,7 @@
         "docs\\design\\design-function-map.md"
       ],
       "tests": [
-        "tests/infra-contract.spec.ts::msw 默认目标接线：三端端口 5101-5103 + API base 约定 :5100（e2e-runtime §2/§3） M95.F04.I01"
+        "tests/infra-contract.spec.ts::后端目标接线：三端端口 5101-5103 + 真 API 后端 saas-nextjs :5101（e2e-runtime §2/§3） M95.F04.I01"
       ],
       "entry": []
     }
