@@ -27,12 +27,12 @@
         {
           "key": "modal",
           "label": "新建应用弹窗",
-          "steps": [{ "click": "M04.F04.I02" }]
+          "steps": [{ "click": "M04.F01.I02" }]
         },
         {
           "key": "validation",
           "label": "新建空表单校验",
-          "steps": [{ "click": "M04.F04.I02" }, { "click": "crud.submit" }]
+          "steps": [{ "click": "M04.F01.I02" }, { "click": "crud.submit" }]
         }
       ]
     }

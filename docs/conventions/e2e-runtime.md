@@ -19,9 +19,14 @@ mock-friendly 语义（不起服时门禁照常可跑，E2E 用例仅在显式�
 | 1 | saas-identity-platform-nextjs | 5101 | `npm run dev` | PG 库在位（migrate + seed，见 §3.5） |
 | 2 | saas-identity-platform-react | 5102 | `npm run dev` | nextjs 在跑 |
 | 3 | saas-identity-platform-vue | 5103 | `npm run dev` | nextjs 在跑 |
+| 4 | saas-identity-platform-angular | 5112 | `npm run dev`（ng serve） | nextjs 在跑（2026-12-21 批①截图审核 tour 增补） |
 
 健康检查：nextjs `GET :5101/api/health` 返回 200。API 后端 = 真 saas-nextjs
 （2026-09-17 msw 仓已删，剔除设计 Phase 4 提前；同款 `/api/v1/auth/login` 契约）。
+
+> 截图审核 tour（ui-review/）用同一份起服清单 × 四端；跑法
+> `npx --no -- playwright test --config ui-review/playwright.screenshots.config.ts`，
+> 截图与画廊落 `_work/screenshots/`（过程件，非门禁件，设计 2026-12-21）。
 
 ## 3. 前端 API base：跑 E2E 前须确认
 
