@@ -1,13 +1,14 @@
 // 截图审核 tour（批①，设计 2026-12-21 §5.2）。单测试函数 × 四 project。
 // manifest 只收路由级页面；slug==="login" 特殊处理（登录前截）；整个 tour 只登录一次。
 // 会话失效守卫：落回 /login 即 fail-fast（设计 Review Focus 2），不留假截图。
-// 截图只落 _work/screenshots/web/<stack>/（过程件，gitignore）。非门禁件、不挂 fn-ID。
+// 截图名=功能子项编号+序号（manifest id，2026-12-21 人裁），落 _work/screenshots/web/<stack>/
+// （工作集，gitignore）；teardown 分发正式件进各栈仓 docs/screenshots/。非门禁件。
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { test, type Page } from "@playwright/test";
 import { loginViaUi } from "../tests/helpers";
 import manifestJson from "./manifest.json";
-import type { ManifestPage, ManifestStep } from "./gallery";
+import { pageShotStem, stateShotStem, type ManifestPage, type ManifestStep } from "./gallery";
 
 const SHOTS_ROOT = resolve(__dirname, "../_work/screenshots/web");
 
@@ -23,7 +24,10 @@ async function settle(page: Page): Promise<void> {
 }
 
 async function shot(page: Page, dir: string, file: string): Promise<void> {
-  await page.screenshot({ path: resolve(dir, file), fullPage: true });
+  // animations:"disabled"：有限动画（Material MatDialog fade-in 等）快进到终态，
+  // 防中间帧截图——首航实锤 angular tenants__modal 半透明花影（react/vue 无动画
+  // 单端幸存），锚「可见」判定不看 opacity 挡不住 fade-in。
+  await page.screenshot({ path: resolve(dir, file), fullPage: true, animations: "disabled" });
 }
 
 async function shotPage(page: Page, dir: string, p: ManifestPage): Promise<void> {
@@ -32,7 +36,7 @@ async function shotPage(page: Page, dir: string, p: ManifestPage): Promise<void>
   if (page.url().includes("/login")) {
     throw new Error(`会话失效，中止截图（见 ${p.slug}）`);
   }
-  await shot(page, dir, `${p.slug}.png`);
+  await shot(page, dir, `${pageShotStem(p)}.png`);
 }
 
 /** 声明式状态步执行器：click/fill 的 target 均为 data-fn 值（设计 §3 锚纪律）。 */
@@ -53,10 +57,16 @@ test("screenshot tour", async ({ page }, testInfo) => {
   const stackDir = resolve(SHOTS_ROOT, testInfo.project.name);
   mkdirSync(stackDir, { recursive: true });
 
-  // 登录页（登录前）——manifest 首项 slug=login
+  // 登录页（登录前）——manifest 首项 slug=login；文件名同走 manifest id（M01.F04.I03-01）
+  const loginPage = manifestJson.pages.find((p) => p.slug === "login") ?? {
+    route: "/login",
+    name: "登录页",
+    slug: "login",
+    states: [],
+  };
   await page.goto("/login");
   await settle(page);
-  await shot(page, stackDir, "login.png");
+  await shot(page, stackDir, `${pageShotStem(loginPage)}.png`);
 
   // 整个 tour 只登录一次
   await loginViaUi(page);
@@ -71,7 +81,7 @@ test("screenshot tour", async ({ page }, testInfo) => {
         await applyStep(page, s);
       }
       await settle(page);
-      await shot(page, stackDir, `${p.slug}__${st.key}.png`);
+      await shot(page, stackDir, `${stateShotStem(p, st)}.png`);
     }
   }
 });

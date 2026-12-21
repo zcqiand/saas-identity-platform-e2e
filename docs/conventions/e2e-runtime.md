@@ -26,7 +26,10 @@ mock-friendly 语义（不起服时门禁照常可跑，E2E 用例仅在显式�
 
 > 截图审核 tour（ui-review/）用同一份起服清单 × 四端；跑法
 > `npx --no -- playwright test --config ui-review/playwright.screenshots.config.ts`，
-> 截图与画廊落 `_work/screenshots/`（过程件，非门禁件，设计 2026-12-21）。
+> 截图落 `_work/screenshots/`（工作集，gitignore），命名=功能子项编号+序号（manifest
+> `id`，如 `M00.F01.I02-01.png`；树未挂编号的页回退 slug）；globalTeardown 重建对照画廊
+> `gallery.html` 并把截图作为正式件分发进各栈仓 `docs/screenshots/`（书/课件素材，
+> 2026-12-21 人裁）。
 
 ## 3. 前端 API base：跑 E2E 前须确认
 

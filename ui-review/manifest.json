@@ -1,40 +1,107 @@
 {
   "pages": [
-    { "route": "/login", "name": "登录页", "slug": "login", "states": [] },
+    {
+      "route": "/login",
+      "name": "登录页",
+      "slug": "login",
+      "id": "M01.F04.I03-01",
+      "states": []
+    },
     {
       "route": "/tenants",
       "name": "租户维护",
       "slug": "tenants",
+      "id": "M00.F01.I01-01",
       "states": [
         {
           "key": "modal",
           "label": "新建租户弹窗",
+          "id": "M00.F01.I02-01",
           "steps": [{ "click": "M00.F01.I02" }]
         },
         {
           "key": "validation",
           "label": "新建空表单校验",
+          "id": "M00.F01.I02-02",
           "steps": [{ "click": "M00.F01.I02" }, { "click": "crud.submit" }]
         }
       ]
     },
-    { "route": "/admin/users", "name": "用户管理（只读）", "slug": "admin-users", "states": [] },
+    {
+      "route": "/tenants/00000000-0000-0000-0000-000000000001/members",
+      "name": "租户成员",
+      "slug": "members",
+      "id": "M00.F02.I01-01",
+      "states": []
+    },
+    {
+      "route": "/tenants/00000000-0000-0000-0000-000000000001/roles",
+      "name": "租户角色",
+      "slug": "roles",
+      "id": "M00.F03.I01-01",
+      "states": [
+        {
+          "key": "modal",
+          "label": "新建角色弹窗",
+          "id": "M00.F03.I02-01",
+          "steps": [{ "click": "M00.F03.I02" }]
+        }
+      ]
+    },
+    {
+      "route": "/tenants/00000000-0000-0000-0000-000000000001/roles/00000000-0000-0000-0000-a00000000001/menus",
+      "name": "角色权限（菜单授权）",
+      "slug": "role-menus",
+      "id": "M00.F04.I02-01",
+      "states": []
+    },
+    {
+      "route": "/tenants/00000000-0000-0000-0000-000000000001/applications",
+      "name": "租户应用",
+      "slug": "applications",
+      "id": "M00.F05.I01-01",
+      "states": [
+        {
+          "key": "modal",
+          "label": "订阅应用弹窗",
+          "id": "M00.F05.I02-01",
+          "steps": [{ "click": "M00.F05.I02" }]
+        }
+      ]
+    },
+    {
+      "route": "/admin/users",
+      "name": "平台用户管理（只读）",
+      "slug": "admin-users",
+      "id": "M01.F05.I01-01",
+      "states": []
+    },
     {
       "route": "/admin/clients",
       "name": "应用维护",
       "slug": "admin-clients",
+      "id": "M04.F01.I01-01",
       "states": [
         {
           "key": "modal",
           "label": "新建应用弹窗",
+          "id": "M04.F01.I02-01",
           "steps": [{ "click": "M04.F01.I02" }]
         },
         {
           "key": "validation",
           "label": "新建空表单校验",
+          "id": "M04.F01.I02-02",
           "steps": [{ "click": "M04.F01.I02" }, { "click": "crud.submit" }]
         }
       ]
+    },
+    {
+      "route": "/admin/clients/11111111-1111-1111-1111-111111111114/menus",
+      "name": "菜单管理（saas-console）",
+      "slug": "client-menus",
+      "id": "M04.F04.I01-01",
+      "states": []
     }
   ]
 }
