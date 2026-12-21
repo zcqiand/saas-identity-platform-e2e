@@ -1,0 +1,40 @@
+{
+  "pages": [
+    { "route": "/login", "name": "登录页", "slug": "login", "states": [] },
+    {
+      "route": "/tenants",
+      "name": "租户维护",
+      "slug": "tenants",
+      "states": [
+        {
+          "key": "modal",
+          "label": "新建租户弹窗",
+          "steps": [{ "click": "M00.F01.I02" }]
+        },
+        {
+          "key": "validation",
+          "label": "新建空表单校验",
+          "steps": [{ "click": "M00.F01.I02" }, { "click": "crud.submit" }]
+        }
+      ]
+    },
+    { "route": "/admin/users", "name": "用户管理（只读）", "slug": "admin-users", "states": [] },
+    {
+      "route": "/admin/clients",
+      "name": "应用维护",
+      "slug": "admin-clients",
+      "states": [
+        {
+          "key": "modal",
+          "label": "新建应用弹窗",
+          "steps": [{ "click": "M04.F04.I02" }]
+        },
+        {
+          "key": "validation",
+          "label": "新建空表单校验",
+          "steps": [{ "click": "M04.F04.I02" }, { "click": "crud.submit" }]
+        }
+      ]
+    }
+  ]
+}
