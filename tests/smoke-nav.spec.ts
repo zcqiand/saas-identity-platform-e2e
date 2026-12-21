@@ -14,7 +14,8 @@ const NAV_ITEMS: Array<{ fnId: string; rowTestId?: string; heading: string }> = 
   { fnId: "M00.F01.I01", rowTestId: "tenant-row", heading: "租户管理" },
   { fnId: "M00.F05.I01", rowTestId: "tenant-app-row", heading: "租户应用" },
   { fnId: "M00.F02.I01", rowTestId: "user-row", heading: "用户管理" },
-  { fnId: "M00.F03.I01", rowTestId: "role-row", heading: "角色权限" },
+  // 2026-12-21 L4 存量红修复：2026-11-04 人工测试反馈批页面改名 角色权限→租户角色（三端同批）
+  { fnId: "M00.F03.I01", rowTestId: "role-row", heading: "租户角色" },
   { fnId: "M04.F01.I01", rowTestId: "app-row", heading: "应用管理" },
   // 菜单管理是树形页，无统一行 testid —— 断言页标题
   { fnId: "M04.F04.I01", heading: "菜单管理" },

@@ -19,34 +19,36 @@ interface PageManifest {
 
 const PAGES: PageManifest[] = [
   {
+    // 2026-12-21 L4 存量红修复：2026-11-04 人工测试反馈批把三端列文案 Code→代码
+    // （nextjs 05dae4e / react / vue 同批），本基准未随批——存量红与截图批①无关。
     fnId: "M00.F01.I01",
-    headers: ["Code", "名称", "状态", "操作"],
+    headers: ["代码", "名称", "状态", "操作"],
     buttons: ["新建租户", "编辑", "删除"],
   },
   {
+    // 同上批：列序收敛为 客户端 ID 在前 + Client ID→客户端 ID
     fnId: "M00.F05.I01",
-    headers: ["应用名称", "Client ID", "状态", "到期时间", "操作"],
+    headers: ["客户端 ID", "应用名称", "状态", "到期时间", "操作"],
     buttons: ["订阅应用", "编辑", "取消订阅"],
   },
   {
     fnId: "M00.F02.I01",
     headers: ["用户名", "邮箱", "状态", "角色", "操作"],
-    // 2026-11-01 5.124②：基准对齐功能树——I02 创建成员 + I06 邀请成员均为已上线
-    // （function-tree M00.F02；react/vue 双按钮早已齐）。旧基准「邀请用户」是
-    // nextjs 独有的误标（createTenantUser=I02 语义），随 nextjs UI 补齐一并更新。
-    buttons: ["创建成员", "邀请成员", "分配角色", "编辑", "删除"],
+    // 2026-12-21 L4 存量红修复：同 2026-11-04 批，nextjs 行按钮收敛为
+    // 添加成员/分配角色/编辑/移除成员（react/vue 为超集：详情/停用/启用/分页）。
+    // 基准 = nextjs（web 基准栈，2026-12-21 人裁）。
+    buttons: ["添加成员", "分配角色", "编辑", "移除成员"],
   },
   {
     fnId: "M00.F03.I01",
-    headers: ["Code", "名称", "操作"],
+    headers: ["代码", "名称", "操作"],
     buttons: ["新建角色", "编辑", "删除"],
   },
   {
-    // DISPUTED：列集分歧（Scopes/一方/排序 vs Grant Types/Access Token Validity）→
-    // 先断言共同子集，全等断言待 ADR 裁决后启用
+    // 2026-12-21：原 DISPUTED 列集分歧（Scopes/一方/排序 vs Grant Types）已随
+    // 2026-09-12 形状收敛 + 2026-11-04 文案批消解——三端列集全等，转全等断言
     fnId: "M04.F01.I01",
-    headers: ["Code / ClientID", "名称", "状态", "操作"],
-    headersSubset: true,
+    headers: ["代码", "名称", "状态", "操作"],
     buttons: ["新建应用"],
   },
   {

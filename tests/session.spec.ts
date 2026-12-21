@@ -12,6 +12,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("AC-1 登出：session 清理落回登录页 M95.F02.I03 覆盖 M01.F04.I06", async ({ page }) => {
+  // 2026-11-04 人工测试反馈批：登出收进用户菜单（图标+用户名 chip 下拉），
+  // 锚 data-fn=M01.F04.I06 迁到菜单项上——先开下拉再点登出（三端同形状）
+  await page.locator('[data-testid="user-menu-trigger"]').click();
   await page.locator('[data-fn="M01.F04.I06"]').click();
   await page.waitForURL(/\/login/, { timeout: 10_000 });
   await expect(page.locator("#username")).toBeVisible();
