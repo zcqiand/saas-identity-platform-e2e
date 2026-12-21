@@ -13,6 +13,7 @@ import {
   buildGallery,
   buildGalleryFromDir,
   copyShotsToRepos,
+  isSessionLost,
   pageShotStem,
   stateShotStem,
   type GalleryInput,
@@ -134,6 +135,8 @@ test("copyShotsToRepos 分发截图到各栈仓 docs/screenshots（先清陈旧 
   mkdirSync(join(web, "vue"), { recursive: true });
   writeFileSync(join(web, "nextjs", "login.png"), "new");
   writeFileSync(join(web, "vue", "login.png"), "d");
+  writeFileSync(join(web, "nextjs", ".complete"), "nextjs"); // 本轮完成标记（终审 I-1 门控）
+  writeFileSync(join(web, "vue", ".complete"), "vue");
   const nextRepo = join(out, "testfamily-nextjs");
   const vueRepo = join(out, "testfamily-vue");
   mkdirSync(join(nextRepo, "docs", "screenshots"), { recursive: true });
@@ -163,6 +166,7 @@ test("copyShotsToRepos 只分发 manifest 桩白名单内的截图（陈旧 slug
   writeFileSync(join(web, "nextjs", "M00.F01.I01-01.png"), "fresh");
   writeFileSync(join(web, "nextjs", "dashboard.png"), "d");
   writeFileSync(join(web, "nextjs", "brands.png"), "stale-slug");
+  writeFileSync(join(web, "nextjs", ".complete"), "nextjs"); // 本轮完成标记（终审 I-1 门控）
   const manifest: ManifestJson = {
     pages: [
       { route: "/tenants", name: "租户列表", slug: "tenants", id: "M00.F01.I01-01", states: [] },
@@ -173,7 +177,7 @@ test("copyShotsToRepos 只分发 manifest 桩白名单内的截图（陈旧 slug
   const nextRepo = join(out, "testfamily-nextjs");
   mkdirSync(join(nextRepo, "docs", "screenshots"), { recursive: true });
   try {
-    const copied = copyShotsToRepos(web, "testfamily", out, manifest);
+    const { copied } = copyShotsToRepos(web, "testfamily", out, manifest);
     expect(copied["nextjs"]).toBe(2);
     expect(readFileSync(join(nextRepo, "docs", "screenshots", "M00.F01.I01-01.png"), "utf8")).toBe("fresh");
     expect(readFileSync(join(nextRepo, "docs", "screenshots", "dashboard.png"), "utf8")).toBe("d");
@@ -185,4 +189,52 @@ test("copyShotsToRepos 只分发 manifest 桩白名单内的截图（陈旧 slug
     rmSync(web, { recursive: true, force: true });
     rmSync(out, { recursive: true, force: true });
   }
+});
+
+// ── 终审修复波（2026-12-22）：I-1 分发全绿门控 + I-2 会话守卫 ──
+
+test("copyShotsToRepos 只分发带本轮完成标记的栈（失败轮陈旧件不回流正式区）", () => {
+  // 终审 I-1 实锤路径：Playwright globalTeardown 在测试红/超时后照跑；spec 不清
+  // 目录、截图按文件名覆盖——失败轮未访问到的页在 _work 留上一轮同桩旧图，
+  // 白名单挡不住同桩异容 → 旧 UI 截图静默分发进正式区（与已提交旧件 git 零 diff
+  // 更隐形）。完成标记=本轮该栈全部截图走完才写（tour spec 测试体末尾），
+  // 缺标记栈跳过分发且不清理正式区，原因进 skipped 暴露。
+  const web = join(tmpdir(), `gallery-marker-web-${process.pid}`);
+  const out = join(tmpdir(), `gallery-marker-out-${process.pid}`);
+  for (const stack of ["nextjs", "react"]) {
+    mkdirSync(join(web, stack), { recursive: true });
+    writeFileSync(join(web, stack, "M00.F01.I01-01.png"), stack === "nextjs" ? "fresh" : "stale");
+    mkdirSync(join(out, `testfamily-${stack}`, "docs", "screenshots"), { recursive: true });
+  }
+  writeFileSync(join(web, "nextjs", ".complete"), "nextjs"); // nextjs 本轮走完
+  // react 无标记（模拟该栈 tour 中途失败）
+  const manifest: ManifestJson = {
+    pages: [{ route: "/tenants", name: "租户列表", slug: "tenants", id: "M00.F01.I01-01", states: [] }],
+  };
+  try {
+    const { copied, skipped } = copyShotsToRepos(web, "testfamily", out, manifest);
+    expect(copied["nextjs"]).toBe(1);
+    expect(
+      readFileSync(join(out, "testfamily-nextjs", "docs", "screenshots", "M00.F01.I01-01.png"), "utf8"),
+    ).toBe("fresh");
+    expect(copied["react"], "缺完成标记的栈不得分发").toBeUndefined();
+    expect(skipped["react"]).toContain("marker");
+    expect(
+      existsSync(join(out, "testfamily-react", "docs", "screenshots", "M00.F01.I01-01.png")),
+      "缺标记栈连正式区清理都不做（陈旧正式件保留原状待人工）",
+    ).toBe(false);
+  } finally {
+    rmSync(web, { recursive: true, force: true });
+    rmSync(out, { recursive: true, force: true });
+  }
+});
+
+test("isSessionLost：/login 即失效，业务路由不误伤", () => {
+  // 终审 I-2：会话守卫此前只盖页面截图，状态截步（press/fill-only 状态未来登记时）
+  // 会把登录页当正式件截下。守卫抽纯函数，页面步与状态步共用；按 pathname 匹配，
+  // 含 login 字样的业务路由不误伤。
+  expect(isSessionLost("http://localhost:5101/login")).toBe(true);
+  expect(isSessionLost("http://localhost:5101/tenants")).toBe(false);
+  expect(isSessionLost("http://localhost:5101/admin-login-history")).toBe(false);
+  expect(isSessionLost("http://localhost:5101/login-history")).toBe(false);
 });
